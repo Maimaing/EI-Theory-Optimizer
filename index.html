@@ -288,11 +288,12 @@
       cursor: pointer;
       user-select: none;
     }
-    tr.pub-updated {
-      background: rgba(16, 185, 129, 0.14) !important;
+    table.simTable tbody tr.pub-updated td,
+    table.simTable tbody tr.pub-updated:nth-child(2n+1) td {
+      background: rgba(16, 185, 129, 0.16) !important;
     }
-    tr.pub-updated:hover {
-      background: rgba(16, 185, 129, 0.22) !important;
+    table.simTable tbody tr.pub-updated:hover td {
+      background: rgba(16, 185, 129, 0.25) !important;
     }
     tr.pub-updated td:first-child {
       box-shadow: inset 3px 0 0 #10b981;
