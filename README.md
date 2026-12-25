@@ -1,3 +1,9 @@
+## Credits & References
+
+* Core simulation logic, theory formulas, Pub Tables, and baseline strategy definitions are ported from and based on [`exponential-developers/sim-3.0`](https://github.com/exponential-developers/sim-3.0) — originally developed by [XLII](https://github.com/tredec) and maintained by hotab, Mathis S., and the *Exponential Idle* community.
+* *Exponential Idle* is created by Gilles-Philippe Paillé (Conic Games).
+
+
 # eˣ Theory Auto-Optimizer v1.0.0 (Exponential Idle)
 
 > [**English**](#english) | [**日本語**](#日本語)
