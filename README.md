@@ -66,10 +66,10 @@ A single-file, zero-backend, browser-based automated strategy optimizer for all 
 
 ### ✨ 主な機能
 
-* **公式CT全9理論に完全対応**: `WSP` / `SL` / `EF` / `CSR2` / `BaP` / `FI` / `FP` / `RZ` / `MF` のすべてを、[`sim-3.0`](https://github.com/exponential-developers/sim-3.0) の **Best Overall**（Pub Table・Coast・MS・Black Hole / Rewind・MF Reset 込み）と一致する基準から自動探索します。
+* **公式CT全9理論に完全対応**: `WSP` / `SL` / `EF` / `CSR2` / `BaP` / `FI` / `FP` / `RZ` / `MF` のすべてを、[`sim-3.0`](https://github.com/exponential-developers/sim-3.0) の **Best Overall** と一致する基準から自動探索します。
 
 * **メイン理論 T1〜T8 全8理論 & `σ`（Student数 / R9倍率）に完全対応**:
-  * `T1`〜`T8`（`T3` の3通貨 `ρ₁`/`ρ₂`/`ρ₃` + `T3pacov1`、`T5` の `T5AI2Coast`、`T6` の `T6AICoast`、`T7` の `T7PlaySpqceyCoast`、`T8` の3アトラクター + `T8PlaySolarswapCoast`）をすべて内蔵。
+  * `T1`〜`T8` をすべて内蔵。
   * **`σ`（Student数）** 入力欄（デフォルト `0`、`R9` 倍率をリアルタイム表示）を備え、**単一Pub最適化（Single Sim）** と **任意区間（Chain）** の両方に対応しています。
 
 * **`sim-3.0` 風の入力自動保存（Auto-Save）**: 選択中の理論、`σ`、範囲モード、開始・終了 `ρ`/`τ`、recovery スライダー、CPU 並列数、探索上限、MF Reset Depth などをブラウザ（`localStorage`）へ自動保存（全体＋理論別）。次回開いたときに前回の入力をそのまま復元します。
@@ -90,7 +90,7 @@ A single-file, zero-backend, browser-based automated strategy optimizer for all 
 
 * **日本語 / English 言語切替**: 上部ナビバーの `Language` からワンクリックで切り替え可能（自動保存）。URL末尾に `?lang=en` を付けると海外プレイヤー向けに英語画面で直接開けます。
 
-* **サーバー代0円で公開＆共有**:
+* **公開＆共有**:
   * 共有URL（`#share=...`）1本や Discord 貼り付け用サマリーで最速ルートを簡単に共有。
   * ブラウザ自動保存（`localStorage`）＋ JSON セーブ保存・読込に対応。
   * GitHub Pages 上に `records.json` を置くと、コミュニティの最新ベスト記録一覧を自動読み込みできます。
