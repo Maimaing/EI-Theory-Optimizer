@@ -804,7 +804,7 @@
         <div class="share-section">
           <h3 data-i18n="shareSec3">3. コミュニティ公開ベスト記録（records.json）</h3>
           <div id="communityRecordsBox" style="font-size:0.78rem; color:var(--text-muted);">
-            GitHub Pages の同じフォルダに <code>records.json</code> を置くと、ここにみんなの最新ベスト記録が自動で並び、ワンクリックで再現できます。
+            <span id="shareCommunityDesc">GitHub Pages の同じフォルダに <code>records.json</code> を置くと、ここにみんなの最新ベスト記録が自動で並び、ワンクリックで再現できます。</span>
           </div>
           <details class="gh-details">
             <summary data-i18n="ghSummary">GitHub Pages で無料公開する手順（3ステップ）</summary>
@@ -1679,7 +1679,7 @@ function createEngineCore(CODED_TABLES) {
     },
     getEffectiveParamsKey(p) { return JSON.stringify(p); },
     formatParamsSummary(p) {
-      return `WSPdPTCoast(q1=${p.q1RatioBase}+${p.q1ModSlope}m, Coast=${p.coastDepth}, PTずらし=${p.ptEarlyOffset}/${p.ptLateOffset})`;
+      return `WSPdPTCoast(q1=${p.q1RatioBase}+${p.q1ModSlope}m, Coast=${p.coastDepth}, ptShift=${p.ptEarlyOffset}/${p.ptLateOffset})`;
     },
     createInitialState(startTau = 0) { return { tau: startTau, elapsedSec: 0, pubCount: 0 }; },
     simulateOnePub(state, params, simConfig) {
@@ -1852,7 +1852,7 @@ function createEngineCore(CODED_TABLES) {
     },
     getEffectiveParamsKey(p) { return JSON.stringify(p); },
     formatParamsSummary(p) {
-      return `SL(a1係数=${p.a1ModMult}, b1係数=${p.b1ModMult}, MS倍率=${p.msScale}, StopA=${p.stopAMult}/B=${p.stopBMult})`;
+      return `SL(a1=${p.a1ModMult}, b1=${p.b1ModMult}, MS=${p.msScale}, StopA=${p.stopAMult}/B=${p.stopBMult})`;
     },
     createInitialState(startTau = 0) { return { tau: startTau, elapsedSec: 0, pubCount: 0 }; },
     simulateOnePub(state, params, simConfig) {
@@ -2052,7 +2052,7 @@ function createEngineCore(CODED_TABLES) {
       ];
     },
     getEffectiveParamsKey(p) { return JSON.stringify(p); },
-    formatParamsSummary(p) { return `EFAI(q1=${p.q1RatioBase}, a1=${p.a1RatioBase}, bc=${p.bcRatio}, PTずらし=${p.ptOffset})`; },
+    formatParamsSummary(p) { return `EFAI(q1=${p.q1RatioBase}, a1=${p.a1RatioBase}, bc=${p.bcRatio}, ptShift=${p.ptOffset})`; },
     createInitialState(startTau = 0) { return { tau: startTau, elapsedSec: 0, pubCount: 0 }; },
     simulateOnePub(state, params, simConfig) {
       const rho = state.tau / 1.6;
@@ -2262,7 +2262,7 @@ function createEngineCore(CODED_TABLES) {
       ];
     },
     getEffectiveParamsKey(p) { return JSON.stringify(p); },
-    formatParamsSummary(p) { return `CSR2XLPT(q1=${p.q1RatioBase}, c1=${p.c1RatioBase}, q2=${p.q2Weight}, n=${p.nWeight}, PTずらし=${p.ptOffset})`; },
+    formatParamsSummary(p) { return `CSR2XLPT(q1=${p.q1RatioBase}, c1=${p.c1RatioBase}, q2=${p.q2Weight}, n=${p.nWeight}, ptShift=${p.ptOffset})`; },
     createInitialState(startTau = 0) { return { tau: startTau, elapsedSec: 0, pubCount: 0 }; },
     simulateOnePub(state, params, simConfig) {
       const rho = state.tau / 0.4;
@@ -2444,7 +2444,7 @@ function createEngineCore(CODED_TABLES) {
       ];
     },
     getEffectiveParamsKey(p) { return JSON.stringify(p); },
-    formatParamsSummary(p) { return `BaPAI(MS周期=${p.msPeriod}s, Coast余白=${p.coastMargin}, c1-64=${p.c1Coast64Mult}, PTずらし=${p.ptOffset})`; },
+    formatParamsSummary(p) { return `BaPAI(MS=${p.msPeriod}s, Coast=${p.coastMargin}, c1-64=${p.c1Coast64Mult}, ptShift=${p.ptOffset})`; },
     createInitialState(startTau = 0) { return { tau: startTau, elapsedSec: 0, pubCount: 0 }; },
     simulateOnePub(state, params, simConfig) {
       const rho = state.tau / 0.4;
@@ -2657,7 +2657,7 @@ function createEngineCore(CODED_TABLES) {
       ];
     },
     getEffectiveParamsKey(p) { return JSON.stringify(p); },
-    formatParamsSummary(p) { return `FI Best(q1倍率=${p.q1ModMult}, n倍率=${p.nModMult}, Coast幅=${p.coastDelta}, PTずらし=${p.ptOffset})`; },
+    formatParamsSummary(p) { return `FI Best(q1=${p.q1ModMult}, n=${p.nModMult}, Coast=${p.coastDelta}, ptShift=${p.ptOffset})`; },
     createInitialState(startTau = 0) { return { tau: startTau, elapsedSec: 0, pubCount: 0 }; },
     simulateOnePub(state, params, simConfig) {
       const rho = state.tau / 0.4;
@@ -2806,7 +2806,7 @@ function createEngineCore(CODED_TABLES) {
         if (this.forcedPubRho - this.variables[id].cost <= lowbounds[id]) {
           this.coasting[id] = true;
           if (this.recordBuys) {
-            this.boughtVars.push({ type: "coast", variable: `Coast (${this.variables[id].name} 買い止め)`, level: this.variables[id].level, cost: this.maxRho, timeStamp: this.t, symbol: "rho" });
+            this.boughtVars.push({ type: "coast", variable: `Coast (${this.variables[id].name} stop)`, level: this.variables[id].level, cost: this.maxRho, timeStamp: this.t, symbol: "rho" });
           }
           return false;
         }
@@ -2814,7 +2814,7 @@ function createEngineCore(CODED_TABLES) {
           const fork = this.copy();
           fork.coasting[id] = true;
           if (fork.recordBuys) {
-            fork.boughtVars.push({ type: "coast", variable: `Coast (${fork.variables[id].name} 買い止め)`, level: fork.variables[id].level, cost: fork.maxRho, timeStamp: fork.t, symbol: "rho" });
+            fork.boughtVars.push({ type: "coast", variable: `Coast (${fork.variables[id].name} stop)`, level: fork.variables[id].level, cost: fork.maxRho, timeStamp: fork.t, symbol: "rho" });
           }
           const forkres = fork.simulate();
           this.bestRes = getBestResult(this.bestRes, forkres);
@@ -2845,7 +2845,7 @@ function createEngineCore(CODED_TABLES) {
       if (this.strat.includes("MS") && this.lastPubRho > 700 && this.variables[7].value < 2) {
         const nextMs4 = (this.ticks % 20 < 10 / this.variables[7].value) ? 0 : 1;
         if (this.recordBuys && this.t > 0 && this.lastMs4Logged !== -1 && nextMs4 !== this.lastMs4Logged && this.maxRho + this.boughtVarsDelta > this.lastPubRho) {
-          this.boughtVars.push({ type: "ms", variable: `MS (s解放 ${this.lastMs4Logged}→${nextMs4})`, level: nextMs4, cost: this.maxRho, timeStamp: this.t, symbol: "rho" });
+          this.boughtVars.push({ type: "ms", variable: `MS (s ${this.lastMs4Logged}→${nextMs4})`, level: nextMs4, cost: this.maxRho, timeStamp: this.t, symbol: "rho" });
         }
         this.milestones[4] = nextMs4;
         this.lastMs4Logged = nextMs4;
@@ -2920,7 +2920,7 @@ function createEngineCore(CODED_TABLES) {
       ];
     },
     getEffectiveParamsKey(p) { return JSON.stringify(p); },
-    formatParamsSummary(p) { return `FPBurst(c1開始=${p.c1BurstStart}, c2余白=${p.c2Margin}, q1倍率=${p.q1ModMult}, q2余白=${p.q2Margin}, PTずらし=${p.ptOffset})`; },
+    formatParamsSummary(p) { return `FPBurst(c1Start=${p.c1BurstStart}, c2Margin=${p.c2Margin}, q1=${p.q1ModMult}, q2Margin=${p.q2Margin}, ptShift=${p.ptOffset})`; },
     createInitialState(startTau = 0) { return { tau: startTau, elapsedSec: 0, pubCount: 0 }; },
     simulateOnePub(state, params, simConfig) {
       const rho = state.tau / 0.3;
@@ -3099,7 +3099,7 @@ function createEngineCore(CODED_TABLES) {
             this.blackhole = true;
             this.offGrid = true;
             if (this.recordBuys) {
-              this.boughtVars.push({ type: "coast", variable: `Black Hole 発動 (t=${this.t_var.toFixed(2)})`, level: 1, cost: this.maxRho, timeStamp: this.t, symbol: "rho" });
+              this.boughtVars.push({ type: "coast", variable: `Black Hole active (t=${this.t_var.toFixed(2)})`, level: 1, cost: this.maxRho, timeStamp: this.t, symbol: "rho" });
             }
           }
         }
@@ -3116,7 +3116,7 @@ function createEngineCore(CODED_TABLES) {
             this.t_var = this.targetZero; this.blackhole = true; this.offGrid = true;
             this.bhSearchingRewind = true; this.bhFoundZero = false;
             if (this.recordBuys) {
-              this.boughtVars.push({ type: "coast", variable: `BH Rewind 開始 (t=${this.targetZero.toFixed(2)})`, level: this.maxW1, cost: this.maxRho, timeStamp: this.t, symbol: "rho" });
+              this.boughtVars.push({ type: "coast", variable: `BH Rewind start (t=${this.targetZero.toFixed(2)})`, level: this.maxW1, cost: this.maxRho, timeStamp: this.t, symbol: "rho" });
             }
           }
         } else {
@@ -3346,7 +3346,7 @@ function createEngineCore(CODED_TABLES) {
       ];
     },
     getEffectiveParamsKey(p) { return JSON.stringify(p); },
-    formatParamsSummary(p) { return `RZ BH(c1止め=${p.c1StopBase}, c2割=${p.c2StopDiv}, w1比=${p.w1RatioBase}, b開始t=${p.bMinT}, BH=${p.bhMode === "full" ? "Rewind込み" : "高速"})`; },
+    formatParamsSummary(p) { return `RZ BH(c1Stop=${p.c1StopBase}, c2Div=${p.c2StopDiv}, w1Ratio=${p.w1RatioBase}, bMinT=${p.bMinT}, BH=${p.bhMode === "full" ? "Rewind" : "Fast"})`; },
     createInitialState(startTau = 0) { return { tau: startTau, elapsedSec: 0, pubCount: 0 }; },
     simulateOnePub(state, params, simConfig) {
       const rho = state.tau / 0.4;
@@ -6533,6 +6533,61 @@ function createEngineCore(CODED_TABLES) {
         lblUpdatedOnly: "更新Pubのみ",
         pubUpdatedPill: "更新",
         updatedCountSuffix: (n) => `（基準から更新: ${n} Pub）`,
+        unitStartRho: "ρ (開始Pub)",
+        unitStartTau: "τ (開始Pub)",
+        unitMode: "モード",
+        singlePubOnly: "1 Pub のみ",
+        maximizeTauH: "τ/h 最大化",
+        tipViewPubBuys: "購入変数・MSリストを見る",
+        tipDlPubCsv: "このPubの buys.csv を保存",
+        tipViewAllBuys: "全Pubの購入リストを見る",
+        tipDlAllCsv: "全Pubの buys.csv を保存",
+        stCheckBase: (tid) => `${tid} の Best Overall 基準を確認中...`,
+        toastNewRecordSingle: (r) => `新記録更新！ 最高 τ/h: ${r} τ/h`,
+        toastNewRecordChain: (t) => `新記録更新！ 最速タイム: ${t}`,
+        stTestSeeds: (n) => `初期シード戦略 (${n}個) を並列テスト中...`,
+        stSearching: (done, lim) => `並列探索中... (今回 ${done}${lim ? `/${lim}` : ""} パターン完了)`,
+        stPaused: "一時停止中（途中経過を自動保存しました）",
+        toastPaused: "一時停止しました。いつでも続きから再開できます。",
+        stDone: (n) => `探索完了（累計 ${n} パターン検証済み）`,
+        toastDone: "探索が完了しました！",
+        toastSelectTheory: (tid, mf) => `${tid} を選択しました${mf ? "（MFはReset Depthを選択できます。単一Pubや区間指定が高速です）" : ""}。「⚡ 基準ルートのみ即計算」または「▶ 探索スタート」を押してください`,
+        toastMfDepth: (d) => `MF Reset Depth を depth ${d} に変更しました。「⚡ 基準ルートのみ即計算」または「▶ 探索スタート」で実行してください`,
+        stRegenBuys: (d) => `recovery範囲 e${d}ρ で購入ログを再生成中...`,
+        stRegenDone: "ログ再生成が完了しました",
+        toastRegenDone: (d) => `recovery範囲 e${d}ρ でログを更新しました`,
+        stPausing: "現在のバッチ終了後に一時停止します...",
+        toastResetDone: "この範囲のセーブデータをリセットしました",
+        pubSepLabel: (no, rho) => `Pub #${no} 完了 (Pub ρ: ${rho})`,
+        totalBuyTitle: "Total Purchase List (全Pubまとめ)",
+        totalBuySub: (n) => `全 ${n} Pub の購入・MSログ`,
+        toastSelectElite: (rank) => `順位 #${rank} の作戦をリザルト表に反映しました`,
+        toastFocusBand: (a, b) => `e${a}ρ → e${b}ρ に範囲を切り替えました！`,
+        toastCopiedList: "リストをコピーしました",
+        discordSingle: (tid, rho, rate, pct, time) => `【${tid} Single Sim】${rho}ρ → ${rate} τ/h (基準比 ${pct} / Time: ${time})`,
+        discordChain: (tid, a, b, total, diffStr) => `【${tid} 最速ルート】${a}τ→${b}τ: ${total} (${diffStr})`,
+        discordDiffSaved: (t) => `Best Overall比 -${t}`,
+        discordDiffBase: "Best Overall基準",
+        discordBody: (line, strat, url) => `${line}\n作戦: ${strat}\n共有リンク: ${url}`,
+        toastUnknownTheory: "未対応の理論です",
+        stReplayShare: (t) => `共有された ${t} の戦略を再現中 (dt=1.5, Δdt=1.0001)...`,
+        stReplayDone: (t) => `共有ルート（${t}）の再現が完了しました`,
+        toastReplayDone: "共有ルートを読み込んで再現しました！",
+        stReplayFail: "共有ルートの再現に失敗しました",
+        toastReplayFail: "共有ルートの再現に失敗しました",
+        btnReplayCommunity: "再現する",
+        phShareNeedBase: "（先に基準ルートを計算してください）",
+        toastCopyUrl: "共有URLをコピーしました",
+        toastCopyDiscord: "Discord貼り付け用テキストをコピーしました",
+        toastCopyRecord: "records.json 用の公開データをコピーしました",
+        toastBadShare: "共有URL / コードの形式が正しくありません",
+        toastCommunityFail: "公開記録の読み込みに失敗しました",
+        toastSaveJson: "セーブファイル (JSON) を保存しました",
+        toastLoadJsonOk: "セーブデータを読み込みました！",
+        toastLoadJsonFail: "セーブデータの読み込みに失敗しました",
+        workerReadyInfo: (hw, rec) => `並列モード: 最大 ${hw} コア対応 (推奨 ${rec} コア / dt=1.5, Δdt=1.0001)`,
+        helpModalTitle: "使い方ガイド（v1.0.0 — 全17理論 / Best Overall 互換）",
+        shareCommunityDesc: "GitHub Pages の同じフォルダに <code>records.json</code> を置くと、ここにみんなの最新ベスト記録が自動で並び、ワンクリックで再現できます。",
         btnViewAllBuys: "👁 全Pubの Var Buys",
         btnDlAllBuys: "⬇ 全購入リスト CSV",
         btnDlGuideCsv: "⬇ リザルト表 CSV",
@@ -6663,6 +6718,61 @@ function createEngineCore(CODED_TABLES) {
         lblUpdatedOnly: "Updated only",
         pubUpdatedPill: "Updated",
         updatedCountSuffix: (n) => ` (${n} updated vs baseline)`,
+        unitStartRho: "ρ (Start Pub)",
+        unitStartTau: "τ (Start Pub)",
+        unitMode: "Mode",
+        singlePubOnly: "1 Pub only",
+        maximizeTauH: "Maximize τ/h",
+        tipViewPubBuys: "View Var Buys & MS log",
+        tipDlPubCsv: "Download buys.csv for this Pub",
+        tipViewAllBuys: "View total purchase list",
+        tipDlAllCsv: "Download full buys.csv",
+        stCheckBase: (tid) => `Checking Best Overall baseline for ${tid}...`,
+        toastNewRecordSingle: (r) => `New record! Best τ/h: ${r} τ/h`,
+        toastNewRecordChain: (t) => `New record! Fastest time: ${t}`,
+        stTestSeeds: (n) => `Testing ${n} seed strategies in parallel...`,
+        stSearching: (done, lim) => `Optimizing in parallel... (${done}${lim ? `/${lim}` : ""} evals done)`,
+        stPaused: "Paused (progress auto-saved)",
+        toastPaused: "Paused. You can resume anytime.",
+        stDone: (n) => `Optimization complete (${n} total evals)`,
+        toastDone: "Optimization complete!",
+        toastSelectTheory: (tid, mf) => `Selected ${tid}${mf ? " (you can choose MF Reset Depth; Single Pub or custom range is fastest)" : ""}. Click "Run Baseline" or "Start Optimization".`,
+        toastMfDepth: (d) => `MF Reset Depth set to depth ${d}. Click "Run Baseline" or "Start Optimization" to run.`,
+        stRegenBuys: (d) => `Regenerating Var Buys log with recovery e${d}ρ...`,
+        stRegenDone: "Var Buys log regenerated",
+        toastRegenDone: (d) => `Updated Var Buys log (recovery e${d}ρ)`,
+        stPausing: "Pausing after current batch...",
+        toastResetDone: "Checkpoint reset for this range",
+        pubSepLabel: (no, rho) => `Pub #${no} done (Pub ρ: ${rho})`,
+        totalBuyTitle: "Total Purchase List (All Pubs)",
+        totalBuySub: (n) => `Combined Var Buys & MS log across ${n} Pubs`,
+        toastSelectElite: (rank) => `Loaded strategy #${rank} into the result table`,
+        toastFocusBand: (a, b) => `Range switched to e${a}ρ → e${b}ρ!`,
+        toastCopiedList: "Copied list to clipboard",
+        discordSingle: (tid, rho, rate, pct, time) => `[${tid} Single Sim] ${rho}ρ → ${rate} τ/h (${pct} vs baseline | Time: ${time})`,
+        discordChain: (tid, a, b, total, diffStr) => `[${tid} Best Route] ${a}τ→${b}τ: ${total} (${diffStr})`,
+        discordDiffSaved: (t) => `-${t} vs Best Overall`,
+        discordDiffBase: "Best Overall baseline",
+        discordBody: (line, strat, url) => `${line}\nStrategy: ${strat}\nShare URL: ${url}`,
+        toastUnknownTheory: "Unsupported theory",
+        stReplayShare: (t) => `Replaying shared ${t} strategy (dt=1.5, Δdt=1.0001)...`,
+        stReplayDone: (t) => `Replayed shared ${t} route`,
+        toastReplayDone: "Loaded and replayed shared route!",
+        stReplayFail: "Failed to replay shared route",
+        toastReplayFail: "Failed to replay shared route",
+        btnReplayCommunity: "Load",
+        phShareNeedBase: "(Run baseline first to generate a share URL)",
+        toastCopyUrl: "Share URL copied",
+        toastCopyDiscord: "Discord summary copied",
+        toastCopyRecord: "GitHub record JSON copied",
+        toastBadShare: "Invalid share URL or code format",
+        toastCommunityFail: "Failed to load community record",
+        toastSaveJson: "Saved checkpoint file (JSON)",
+        toastLoadJsonOk: "Checkpoint loaded!",
+        toastLoadJsonFail: "Failed to load checkpoint file",
+        workerReadyInfo: (hw, rec) => `Parallel mode: up to ${hw} cores (recommended ${rec} / dt=1.5, Δdt=1.0001)`,
+        helpModalTitle: "Guide (v1.0.0 — All 17 Theories / Best Overall Compatible)",
+        shareCommunityDesc: "Place <code>records.json</code> alongside <code>index.html</code> on GitHub Pages to auto-list community best routes for one-click replay.",
         btnViewAllBuys: "👁 All Pubs Var Buys",
         btnDlAllBuys: "⬇ All Buys CSV",
         btnDlGuideCsv: "⬇ Results CSV",
@@ -6776,6 +6886,9 @@ function createEngineCore(CODED_TABLES) {
       document.documentElement.lang = currentLang;
       if ($("langSelect")) $("langSelect").value = currentLang;
       if ($("versionBadge")) $("versionBadge").textContent = dict.versionBadge;
+      document.title = currentLang === "en" ? "eˣ Theory Auto-Optimizer (sim-3.0 Best Overall)" : "eˣ Theory Auto-Optimizer (sim-3.0 Best Overall 互換)";
+      if ($("helpModalTitle")) $("helpModalTitle").textContent = dict.helpModalTitle;
+      if ($("shareCommunityDesc")) $("shareCommunityDesc").innerHTML = dict.shareCommunityDesc;
 
       document.querySelectorAll("[data-i18n]").forEach((el) => {
         const key = el.getAttribute("data-i18n");
@@ -7006,19 +7119,19 @@ function createEngineCore(CODED_TABLES) {
         $("startConvHint").textContent = "e0ρ";
         $("endConvHint").textContent = `e${Math.round(mod.tauToRho(mod.defaultTargetTau))}ρ`;
       } else if (mode === "single_rho") {
-        $("startUnitLabel").textContent = "ρ (開始Pub)";
-        $("endUnitLabel").textContent = "モード";
+        $("startUnitLabel").textContent = L().unitStartRho;
+        $("endUnitLabel").textContent = L().unitMode;
         const s = Math.max(0, parseNumInput($("startInput").value, 0));
-        $("endInput").value = "1 Pub のみ";
+        $("endInput").value = L().singlePubOnly;
         $("startConvHint").textContent = `${ENGINE.logToExp(mod.rhoToTau(s), 2)}τ`;
-        $("endConvHint").textContent = "τ/h 最大化";
+        $("endConvHint").textContent = L().maximizeTauH;
       } else if (mode === "single_tau") {
-        $("startUnitLabel").textContent = "τ (開始Pub)";
-        $("endUnitLabel").textContent = "モード";
+        $("startUnitLabel").textContent = L().unitStartTau;
+        $("endUnitLabel").textContent = L().unitMode;
         const s = Math.max(0, parseNumInput($("startInput").value, 0));
-        $("endInput").value = "1 Pub のみ";
+        $("endInput").value = L().singlePubOnly;
         $("startConvHint").textContent = `${ENGINE.logToExp(mod.tauToRho(s), 2)}ρ`;
-        $("endConvHint").textContent = "τ/h 最大化";
+        $("endConvHint").textContent = L().maximizeTauH;
       } else if (mode === "rho") {
         $("startUnitLabel").textContent = "ρ";
         $("endUnitLabel").textContent = "ρ";
@@ -7267,8 +7380,8 @@ function createEngineCore(CODED_TABLES) {
           <td>${ENGINE.convertTimeSim30(p.pubTime, true)}</td>
           <td class="varBuyCell">
             <div class="varBuyActions">
-              <button class="icon-btn" title="購入変数・MSリストを見る" data-view-pub="${p.pubNo}">${EYE_SVG}</button>
-              <button class="icon-btn" title="このPubの buys.csv を保存" data-dl-pub="${p.pubNo}">${DL_SVG}</button>
+              <button class="icon-btn" title="${L().tipViewPubBuys}" data-view-pub="${p.pubNo}">${EYE_SVG}</button>
+              <button class="icon-btn" title="${L().tipDlPubCsv}" data-dl-pub="${p.pubNo}">${DL_SVG}</button>
             </div>
           </td>
         `;
@@ -7297,8 +7410,8 @@ function createEngineCore(CODED_TABLES) {
         <td>${ENGINE.formatNumber(avgRate, 5)}</td>
         <td>${ENGINE.convertTimeSim30(guide.totalTimeSec, Boolean(cp.singlePub))}</td>
         <td class="varBuyCell"><div class="varBuyActions">
-          <button class="icon-btn" title="全Pubの購入リストを見る" data-view-all="1">${EYE_SVG}</button>
-          <button class="icon-btn" title="全Pubの buys.csv を保存" data-dl-all="1">${DL_SVG}</button>
+          <button class="icon-btn" title="${L().tipViewAllBuys}" data-view-all="1">${EYE_SVG}</button>
+          <button class="icon-btn" title="${L().tipDlAllCsv}" data-dl-all="1">${DL_SVG}</button>
         </div></td>`;
 
       frag.appendChild(labelRow);
@@ -7466,7 +7579,7 @@ function createEngineCore(CODED_TABLES) {
       setControlsLocked(true, true);
 
       const cfg = getCurrentConfig();
-      setStatus("running", `${cfg.theoryId} の Best Overall 基準を確認中...`);
+      setStatus("running", L().stCheckBase(cfg.theoryId));
       const cp = await ensureBaselineCheckpoint(false);
       const pool = ensurePool(cfg.numWorkers);
 
@@ -7526,8 +7639,8 @@ function createEngineCore(CODED_TABLES) {
         if (improvedBest) {
           await buildGuideForElite(0);
           showToast(isSingle
-            ? `新記録更新！ 最高 τ/h: ${ENGINE.formatNumber(cp.elites[0].tauH || 0, 5)} τ/h`
-            : `新記録更新！ 最速タイム: ${ENGINE.convertTimeSim30(cp.elites[0].totalTimeSec)}`);
+            ? L().toastNewRecordSingle(ENGINE.formatNumber(cp.elites[0].tauH || 0, 5))
+            : L().toastNewRecordChain(ENGINE.convertTimeSim30(cp.elites[0].totalTimeSec)));
         }
 
         $("progressFill").style.width = Number.isFinite(sessionLimit)
@@ -7545,7 +7658,7 @@ function createEngineCore(CODED_TABLES) {
           }
         }
         if (pendingSeeds.length > 0 && !appState.stopRequested) {
-          setStatus("running", `初期シード戦略 (${pendingSeeds.length}個) を並列テスト中...`);
+          setStatus("running", L().stTestSeeds(pendingSeeds.length));
           await processBatch(pendingSeeds);
         }
 
@@ -7573,19 +7686,19 @@ function createEngineCore(CODED_TABLES) {
           }
 
           if (tasks.length === 0) break;
-          setStatus("running", `並列探索中... (今回 ${sessionDone}${Number.isFinite(sessionLimit) ? `/${sessionLimit}` : ""} パターン完了)`);
+          setStatus("running", L().stSearching(sessionDone, Number.isFinite(sessionLimit) ? sessionLimit : 0));
           await processBatch(tasks);
         }
       } finally {
         appState.running = false;
         setControlsLocked(false, false);
         if (appState.stopRequested) {
-          setStatus("paused", "一時停止中（途中経過を自動保存しました）");
-          showToast("一時停止しました。いつでも続きから再開できます。");
+          setStatus("paused", L().stPaused);
+          showToast(L().toastPaused);
         } else {
           $("progressFill").style.width = "100%";
-          setStatus("done", `探索完了（累計 ${cp.stats.fastEvals} パターン検証済み）`);
-          showToast("探索が完了しました！");
+          setStatus("done", L().stDone(cp.stats.fastEvals));
+          showToast(L().toastDone);
         }
       }
     }
@@ -7723,15 +7836,14 @@ function createEngineCore(CODED_TABLES) {
         updateRangeHints();
         saveFormState();
         if (tid === "SL" || tid === "RZ" || tid === "MF") {
-          const hint = tid === "MF" ? "（MFはReset Depthを選択できます。単一Pubや区間指定が高速です）" : "";
-          showToast(`${tid} を選択しました${hint}。「⚡ 基準ルートのみ即計算」または「▶ 探索スタート」を押してください`);
+          showToast(L().toastSelectTheory(tid, tid === "MF"));
         } else {
           runBaselineAction(false);
         }
       });
       $("mfDepthSelect").addEventListener("change", () => {
         saveFormState();
-        showToast(`MF Reset Depth を depth ${$("mfDepthSelect").value} に変更しました。「⚡ 基準ルートのみ即計算」または「▶ 探索スタート」で実行してください`);
+        showToast(L().toastMfDepth($("mfDepthSelect").value));
       });
       updateRangeHints();
       saveFormState();
@@ -7740,11 +7852,11 @@ function createEngineCore(CODED_TABLES) {
       $("btnRefreshGuide").addEventListener("click", async () => {
         if (!appState.checkpoint || appState.busy || appState.running) return;
         appState.busy = true; setControlsLocked(true, false);
-        setStatus("running", `recovery範囲 e${$("recoverySlider").value}ρ で購入ログを再生成中...`);
+        setStatus("running", L().stRegenBuys($("recoverySlider").value));
         try {
           await buildGuideForElite(appState.displayedEliteIdx);
-          setStatus("idle", "ログ再生成が完了しました");
-          showToast(`recovery範囲 e${$("recoverySlider").value}ρ でログを更新しました`);
+          setStatus("idle", L().stRegenDone);
+          showToast(L().toastRegenDone($("recoverySlider").value));
         } finally { appState.busy = false; setControlsLocked(false, false); }
       });
 
@@ -7754,7 +7866,7 @@ function createEngineCore(CODED_TABLES) {
 
       $("btnStart").addEventListener("click", startOptimization);
       $("btnPause").addEventListener("click", () => {
-        if (appState.running) { appState.stopRequested = true; setStatus("paused", "現在のバッチ終了後に一時停止します..."); }
+        if (appState.running) { appState.stopRequested = true; setStatus("paused", L().stPausing); }
       });
       $("btnBaselineOnly").addEventListener("click", () => runBaselineAction(false));
 
@@ -7767,7 +7879,7 @@ function createEngineCore(CODED_TABLES) {
         clearLocalCheckpoint(cfg.theoryId, cfg.startTau, cfg.endTau, cfg.isSingle, cfg.mfDepth, cfg.sigma);
         $("progressFill").style.width = "0%";
         await runBaselineAction(true);
-        showToast("この範囲のセーブデータをリセットしました");
+        showToast(L().toastResetDone);
       });
 
       $("pubFilterInput").addEventListener("input", renderSimTable);
@@ -7781,7 +7893,7 @@ function createEngineCore(CODED_TABLES) {
         const all = [];
         for (const p of (appState.guideResult?.pubs || [])) {
           for (const b of (p.boughtVars || [])) all.push(b);
-          all.push({ type: "sep", variable: "---", pubLabel: `Pub #${p.pubNo} 完了 (Pub ρ: ${ENGINE.logToExp(p.pubRho, 2)})`, level: 0, cost: 0, timeStamp: 0 });
+          all.push({ type: "sep", variable: "---", pubLabel: L().pubSepLabel(p.pubNo, ENGINE.logToExp(p.pubRho, 2)), level: 0, cost: 0, timeStamp: 0 });
         }
         return all;
       };
@@ -7804,7 +7916,7 @@ function createEngineCore(CODED_TABLES) {
           const p = appState.guideResult.pubs.find((x) => x.pubNo === pubNo);
           if (p) downloadTextFile(makeVarBuyCsv(p.boughtVars || []), `${appState.checkpoint.theoryId}_pub${p.pubNo}_buys.csv`);
         } else if (btn.dataset.viewAll) {
-          openVarModal(collectAllBuys(), "Total Purchase List (全Pubまとめ)", `全 ${appState.guideResult.pubs.length} Pub の購入・MSログ`, `${appState.checkpoint.theoryId}_all_buys.csv`);
+          openVarModal(collectAllBuys(), L().totalBuyTitle, L().totalBuySub(appState.guideResult.pubs.length), `${appState.checkpoint.theoryId}_all_buys.csv`);
         } else if (btn.dataset.dlAll) {
           downloadTextFile(makeVarBuyCsv(collectAllBuys()), `${appState.checkpoint.theoryId}_all_buys.csv`);
         }
@@ -7812,7 +7924,7 @@ function createEngineCore(CODED_TABLES) {
 
       $("btnViewAllBuys").addEventListener("click", () => {
         if (!appState.guideResult) return;
-        openVarModal(collectAllBuys(), "Total Purchase List (全Pubまとめ)", `全 ${appState.guideResult.pubs.length} Pub の購入・MSログ`, `${appState.checkpoint.theoryId}_all_buys.csv`);
+        openVarModal(collectAllBuys(), L().totalBuyTitle, L().totalBuySub(appState.guideResult.pubs.length), `${appState.checkpoint.theoryId}_all_buys.csv`);
       });
       $("btnDownloadAllBuys").addEventListener("click", () => {
         if (!appState.guideResult) return;
@@ -7835,7 +7947,7 @@ function createEngineCore(CODED_TABLES) {
         try {
           await buildGuideForElite(Number(btn.dataset.selectElite));
           document.querySelector('.tab-btn[data-tab="guide"]').click();
-          showToast(`順位 #${Number(btn.dataset.selectElite) + 1} の作戦をリザルト表に反映しました`);
+          showToast(L().toastSelectElite(Number(btn.dataset.selectElite) + 1));
         } finally { appState.busy = false; setControlsLocked(false, false); }
       });
 
@@ -7849,7 +7961,7 @@ function createEngineCore(CODED_TABLES) {
         updateRangeHints();
         await runBaselineAction(false);
         document.querySelector('.tab-btn[data-tab="guide"]').click();
-        showToast(`e${sRho}ρ → e${eRho}ρ に範囲を切り替えました！`);
+        showToast(L().toastFocusBand(sRho, eRho));
       });
 
       $("btnCloseVarModal").addEventListener("click", () => $("varModalBackdrop").classList.remove("open"));
@@ -7862,7 +7974,7 @@ function createEngineCore(CODED_TABLES) {
         try { await navigator.clipboard.writeText(txt); } catch (_e) {
           const ta = document.createElement("textarea"); ta.value = txt; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove();
         }
-        showToast("リストをコピーしました");
+        showToast(L().toastCopiedList);
       });
 
       function encodeSharePayload(payload) {
@@ -7911,13 +8023,13 @@ function createEngineCore(CODED_TABLES) {
         if (cp.singlePub) {
           const gain = (elite.tauH || 0) - (cp.baselineTauH || 0);
           const gainPct = cp.baselineTauH > 0 ? (gain / cp.baselineTauH) * 100 : 0;
-          summaryLine = `【${cp.theoryId} Single Sim】${ENGINE.logToExp(mod.tauToRho(cp.startTau), 2)}ρ → ${ENGINE.formatNumber(elite.tauH || 0, 5)} τ/h (基準比 ${gainPct >= 0 ? "+" : ""}${gainPct.toFixed(2)}% / Time: ${ENGINE.convertTimeSim30(elite.totalTimeSec, true)})`;
+          summaryLine = L().discordSingle(cp.theoryId, ENGINE.logToExp(mod.tauToRho(cp.startTau), 2), ENGINE.formatNumber(elite.tauH || 0, 5), `${gainPct >= 0 ? "+" : ""}${gainPct.toFixed(2)}%`, ENGINE.convertTimeSim30(elite.totalTimeSec, true));
         } else {
           const diff = cp.baselineTotalSec - elite.totalTimeSec;
-          const diffStr = diff > 0.5 ? `Best Overall比 -${ENGINE.formatTimeJp(diff)}` : "Best Overall基準";
-          summaryLine = `【${cp.theoryId} 最速ルート】${ENGINE.logToExp(cp.startTau, 2)}τ→${ENGINE.logToExp(cp.endTau, 2)}τ: ${ENGINE.convertTimeSim30(elite.totalTimeSec)} (${diffStr} / ${elite.pubCount}Pub)`;
+          const diffStr = diff > 0.5 ? L().discordDiffSaved(currentLang === "en" ? ENGINE.convertTimeSim30(diff, true) : ENGINE.formatTimeJp(diff)) : L().discordDiffBase;
+          summaryLine = L().discordChain(cp.theoryId, ENGINE.logToExp(cp.startTau, 2), ENGINE.logToExp(cp.endTau, 2), ENGINE.convertTimeSim30(elite.totalTimeSec), diffStr);
         }
-        const discordText = `${summaryLine}\n作戦: ${mod.formatParamsSummary(elite.params)}\n共有リンク: ${shareUrl}`;
+        const discordText = L().discordBody(summaryLine, mod.formatParamsSummary(elite.params), shareUrl);
         const recordEntry = {
           theory: cp.theoryId,
           mode: cp.singlePub ? "single" : "chain",
@@ -7939,7 +8051,7 @@ function createEngineCore(CODED_TABLES) {
       async function applySharedPayload(obj) {
         if (appState.running || appState.busy) return;
         const mod = ENGINE.THEORY_REGISTRY[obj.t];
-        if (!mod) { showToast("未対応のCTです"); return; }
+        if (!mod) { showToast(L().toastUnknownTheory); return; }
         $("theorySelect").value = obj.t;
           if (obj.t === "MF" && obj.p && Number.isFinite(obj.p.resetDepth)) $("mfDepthSelect").value = String(obj.p.resetDepth);
           if (mod.isMainTheory && Number.isFinite(obj.sg)) $("sigmaInput").value = String(Math.max(0, Math.round(obj.sg)));
@@ -7961,7 +8073,7 @@ function createEngineCore(CODED_TABLES) {
 
         appState.busy = true;
         setControlsLocked(true, false);
-        setStatus("running", `共有された ${obj.t} の戦略を再現中 (dt=1.5, Δdt=1.0001)...`);
+        setStatus("running", L().stReplayShare(obj.t));
         try {
           const cp = await ensureBaselineCheckpoint(false);
           const cfg = getCurrentConfig();
@@ -7987,11 +8099,11 @@ function createEngineCore(CODED_TABLES) {
             renderSimTable();
             renderElitesTable();
             renderBandsAnalysis();
-            setStatus("idle", `共有ルート（${obj.t}）の再現が完了しました`);
-            showToast("共有ルートを読み込んで再現しました！");
+            setStatus("idle", L().stReplayDone(obj.t));
+            showToast(L().toastReplayDone);
           } else {
-            setStatus("idle", "共有ルートの再現に失敗しました");
-            showToast("共有ルートの再現に失敗しました");
+            setStatus("idle", L().stReplayFail);
+            showToast(L().toastReplayFail);
           }
         } finally {
           appState.busy = false;
@@ -8008,7 +8120,7 @@ function createEngineCore(CODED_TABLES) {
           row.className = "community-item";
           row.innerHTML = `
             <div><strong>${rec.theory}</strong> (${rec.range}) — <span style="color:var(--green); font-weight:700;">${rec.score}</span> <span style="color:var(--text-muted);">${rec.updatedAt || ""}</span></div>
-            <button class="btn btn-sm btn-accent" data-load-community="${i}">再現する</button>
+            <button class="btn btn-sm btn-accent" data-load-community="${i}">${L().btnReplayCommunity}</button>
           `;
           box.appendChild(row);
         });
@@ -8030,22 +8142,22 @@ function createEngineCore(CODED_TABLES) {
 
       $("btnShareModal").addEventListener("click", () => {
         const bundle = buildCurrentShareBundle();
-        $("shareUrlBox").value = bundle ? bundle.shareUrl : "（先に基準ルートを計算してください）";
+        $("shareUrlBox").value = bundle ? bundle.shareUrl : L().phShareNeedBase;
         $("shareModalBackdrop").classList.add("open");
       });
       $("btnCloseShare").addEventListener("click", () => $("shareModalBackdrop").classList.remove("open"));
       $("shareModalBackdrop").addEventListener("click", (e) => { if (e.target === $("shareModalBackdrop")) $("shareModalBackdrop").classList.remove("open"); });
       $("btnCopyShareUrl").addEventListener("click", () => {
         const b = buildCurrentShareBundle();
-        if (b) copyTextWithFallback(b.shareUrl, "共有URLをコピーしました");
+        if (b) copyTextWithFallback(b.shareUrl, L().toastCopyUrl);
       });
       $("btnCopyDiscordText").addEventListener("click", () => {
         const b = buildCurrentShareBundle();
-        if (b) copyTextWithFallback(b.discordText, "Discord貼り付け用テキストをコピーしました");
+        if (b) copyTextWithFallback(b.discordText, L().toastCopyDiscord);
       });
       $("btnCopyRecordJson").addEventListener("click", () => {
         const b = buildCurrentShareBundle();
-        if (b) copyTextWithFallback(JSON.stringify(b.recordEntry, null, 2), "records.json 用の公開データをコピーしました");
+        if (b) copyTextWithFallback(JSON.stringify(b.recordEntry, null, 2), L().toastCopyRecord);
       });
       $("btnApplyShareImport").addEventListener("click", async () => {
         try {
@@ -8054,7 +8166,7 @@ function createEngineCore(CODED_TABLES) {
           $("shareImportInput").value = "";
           await applySharedPayload(obj);
         } catch (_e) {
-          showToast("共有URL / コードの形式が正しくありません");
+          showToast(L().toastBadShare);
         }
       });
       $("communityRecordsBox").addEventListener("click", async (e) => {
@@ -8066,7 +8178,7 @@ function createEngineCore(CODED_TABLES) {
           const obj = decodeSharePayload(rec.shareCode);
           $("shareModalBackdrop").classList.remove("open");
           await applySharedPayload(obj);
-        } catch (_err) { showToast("公開記録の読み込みに失敗しました"); }
+        } catch (_err) { showToast(L().toastCommunityFail); }
       });
 
       $("btnHelp").addEventListener("click", () => $("helpModalBackdrop").classList.add("open"));
@@ -8076,7 +8188,7 @@ function createEngineCore(CODED_TABLES) {
       $("btnSaveJson").addEventListener("click", () => {
         if (!appState.checkpoint) return;
         downloadTextFile(JSON.stringify(appState.checkpoint, null, 2), `${appState.checkpoint.theoryId}_save.json`, "application/json");
-        showToast("セーブファイル (JSON) を保存しました");
+        showToast(L().toastSaveJson);
       });
       $("btnLoadJson").addEventListener("click", () => $("fileLoadJson").click());
       $("fileLoadJson").addEventListener("change", (e) => {
@@ -8106,14 +8218,14 @@ function createEngineCore(CODED_TABLES) {
             saveLocalCheckpoint();
             renderKpis();
             await buildGuideForElite(0);
-            showToast("セーブデータを読み込みました！");
-          } catch (_err) { showToast("セーブデータの読み込みに失敗しました"); }
+            showToast(L().toastLoadJsonOk);
+          } catch (_err) { showToast(L().toastLoadJsonFail); }
         };
         reader.readAsText(file);
         e.target.value = "";
       });
 
-      $("workerModeInfo").textContent = `並列モード: 最大 ${hw} コア対応 (推奨 ${rec} コア / dt=1.5, Δdt=1.0001)`;
+      $("workerModeInfo").textContent = L().workerReadyInfo(hw, rec);
       tryFetchCommunityRecords();
       if (location.hash && location.hash.startsWith("#share=")) {
         try {
