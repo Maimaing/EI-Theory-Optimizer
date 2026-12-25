@@ -6299,7 +6299,16 @@ function createEngineCore(CODED_TABLES) {
         this.workers = [];
         this.usingWorkers = false;
         this.blobUrl = null;
+        this._pendingRejects = new Set();
         this.init(numWorkers);
+      }
+
+      abort() {
+        const err = new Error("ABORTED");
+        err.isAbort = true;
+        for (const rej of this._pendingRejects) { try { rej(err); } catch (_e) {} }
+        this._pendingRejects.clear();
+        this.terminate();
       }
 
       init(numWorkers) {
@@ -6361,13 +6370,16 @@ function createEngineCore(CODED_TABLES) {
           try {
             return await new Promise((resolve, reject) => {
               const w = this.workers[0];
-              const onMsg = (e) => { w.removeEventListener("error", onErr); resolve(e.data.result); };
-              const onErr = (err) => { w.removeEventListener("message", onMsg); reject(err); };
+              this._pendingRejects.add(reject);
+              const cleanup = () => { this._pendingRejects.delete(reject); };
+              const onMsg = (e) => { cleanup(); w.removeEventListener("error", onErr); resolve(e.data.result); };
+              const onErr = (err) => { cleanup(); w.removeEventListener("message", onMsg); reject(err); };
               w.addEventListener("message", onMsg, { once: true });
               w.addEventListener("error", onErr, { once: true });
               w.postMessage({ type: "guide", theoryId, params, startTau, endTau, boughtVarsDelta, singlePub, sigma });
             });
-          } catch (_err) {
+          } catch (err) {
+            if (err && err.isAbort) throw err;
             this.terminate();
             this.usingWorkers = false;
           }
@@ -6392,15 +6404,18 @@ function createEngineCore(CODED_TABLES) {
             for (let i = 0; i < tasks.length; i++) chunks[i % n].push(tasks[i]);
             const promises = chunks.map((chunk, idx) => new Promise((resolve, reject) => {
               const w = this.workers[idx];
-              const onMsg = (e) => { w.removeEventListener("error", onErr); resolve(e.data.results); };
-              const onErr = (err) => { w.removeEventListener("message", onMsg); reject(err); };
+              this._pendingRejects.add(reject);
+              const cleanup = () => { this._pendingRejects.delete(reject); };
+              const onMsg = (e) => { cleanup(); w.removeEventListener("error", onErr); resolve(e.data.results); };
+              const onErr = (err) => { cleanup(); w.removeEventListener("message", onMsg); reject(err); };
               w.addEventListener("message", onMsg, { once: true });
               w.addEventListener("error", onErr, { once: true });
               w.postMessage({ type: "batch", ...payload, tasks: chunk });
             }));
             const all = await Promise.all(promises);
             return all.flat();
-          } catch (_err) {
+          } catch (err) {
+            if (err && err.isAbort) throw err;
             this.terminate();
             this.usingWorkers = false;
           }
@@ -6556,7 +6571,10 @@ function createEngineCore(CODED_TABLES) {
         stRegenBuys: (d) => `recovery範囲 e${d}ρ で購入ログを再生成中...`,
         stRegenDone: "ログ再生成が完了しました",
         toastRegenDone: (d) => `recovery範囲 e${d}ρ でログを更新しました`,
-        stPausing: "現在のバッチ終了後に一時停止します...",
+        stPausing: "現在のバッチ終了後に一時停止します...（もう一度押すと即強制終了）",
+        btnForceStop: "⏹ 強制終了",
+        stAborted: "計算を強制終了しました",
+        toastAborted: "計算を強制終了しました",
         toastResetDone: "この範囲のセーブデータをリセットしました",
         pubSepLabel: (no, rho) => `Pub #${no} 完了 (Pub ρ: ${rho})`,
         totalBuyTitle: "Total Purchase List (全Pubまとめ)",
@@ -6741,7 +6759,10 @@ function createEngineCore(CODED_TABLES) {
         stRegenBuys: (d) => `Regenerating Var Buys log with recovery e${d}ρ...`,
         stRegenDone: "Var Buys log regenerated",
         toastRegenDone: (d) => `Updated Var Buys log (recovery e${d}ρ)`,
-        stPausing: "Pausing after current batch...",
+        stPausing: "Pausing after current batch... (click again to force stop)",
+        btnForceStop: "⏹ Force Stop",
+        stAborted: "Calculation aborted",
+        toastAborted: "Calculation force-stopped",
         toastResetDone: "Checkpoint reset for this range",
         pubSepLabel: (no, rho) => `Pub #${no} done (Pub ρ: ${rho})`,
         totalBuyTitle: "Total Purchase List (All Pubs)",
@@ -7156,7 +7177,8 @@ function createEngineCore(CODED_TABLES) {
 
     function setControlsLocked(locked, isOptimizing = false) {
       $("btnStart").disabled = locked;
-      $("btnPause").disabled = !isOptimizing;
+      $("btnPause").disabled = !locked;
+      $("btnPause").textContent = (locked && !isOptimizing) ? L().btnForceStop : L().btnPause;
       $("btnBaselineOnly").disabled = locked;
       $("btnReset").disabled = locked;
       $("theorySelect").disabled = locked;
@@ -7566,6 +7588,13 @@ function createEngineCore(CODED_TABLES) {
       try {
         await ensureBaselineCheckpoint(forceFresh);
         setStatus("idle", L().readyStatus(cfg.theoryId));
+      } catch (err) {
+        if (err && err.isAbort) {
+          setStatus("idle", L().stAborted);
+          showToast(L().toastAborted);
+        } else {
+          throw err;
+        }
       } finally {
         appState.busy = false;
         setControlsLocked(false, false);
@@ -7580,7 +7609,19 @@ function createEngineCore(CODED_TABLES) {
 
       const cfg = getCurrentConfig();
       setStatus("running", L().stCheckBase(cfg.theoryId));
-      const cp = await ensureBaselineCheckpoint(false);
+      let cp;
+      try {
+        cp = await ensureBaselineCheckpoint(false);
+      } catch (err) {
+        appState.running = false;
+        setControlsLocked(false, false);
+        if (err && err.isAbort) {
+          setStatus("idle", L().stAborted);
+          showToast(L().toastAborted);
+          return;
+        }
+        throw err;
+      }
       const pool = ensurePool(cfg.numWorkers);
 
       $("workerModeInfo").textContent = pool.usingWorkers
@@ -7689,10 +7730,18 @@ function createEngineCore(CODED_TABLES) {
           setStatus("running", L().stSearching(sessionDone, Number.isFinite(sessionLimit) ? sessionLimit : 0));
           await processBatch(tasks);
         }
+      } catch (err) {
+        if (!(err && err.isAbort)) throw err;
+        appState.aborted = true;
       } finally {
+        const wasAborted = Boolean(appState.aborted);
+        appState.aborted = false;
         appState.running = false;
         setControlsLocked(false, false);
-        if (appState.stopRequested) {
+        if (wasAborted) {
+          setStatus("idle", L().stAborted);
+          showToast(L().toastAborted);
+        } else if (appState.stopRequested) {
           setStatus("paused", L().stPaused);
           showToast(L().toastPaused);
         } else {
@@ -7866,7 +7915,21 @@ function createEngineCore(CODED_TABLES) {
 
       $("btnStart").addEventListener("click", startOptimization);
       $("btnPause").addEventListener("click", () => {
-        if (appState.running) { appState.stopRequested = true; setStatus("paused", L().stPausing); }
+        if (appState.busy) {
+          if (appState.pool) { appState.pool.abort(); appState.pool = null; }
+          setStatus("idle", L().stAborted);
+          return;
+        }
+        if (appState.running) {
+          if (appState.stopRequested) {
+            if (appState.pool) { appState.pool.abort(); appState.pool = null; }
+            setStatus("idle", L().stAborted);
+          } else {
+            appState.stopRequested = true;
+            $("btnPause").textContent = L().btnForceStop;
+            setStatus("paused", L().stPausing);
+          }
+        }
       });
       $("btnBaselineOnly").addEventListener("click", () => runBaselineAction(false));
 
