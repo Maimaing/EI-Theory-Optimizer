@@ -1,0 +1,74 @@
+[
+  {
+    "theory": "WSP",
+    "mode": "chain",
+    "range": "0τ→1e600τ",
+    "score": "4y284d22h (Best Overall)",
+    "updatedAt": "2026-12-26",
+    "shareCode": "eyJ2IjozLCJ0IjoiV1NQIiwicyI6MCwiYSI6MCwiYiI6NjAwLCJyIjo1LCJwIjp7fX0"
+  },
+  {
+    "theory": "SL",
+    "mode": "chain",
+    "range": "0τ→1e600τ",
+    "score": "225d16h24m (Best Overall)",
+    "updatedAt": "2026-12-26",
+    "shareCode": "eyJ2IjozLCJ0IjoiU0wiLCJzIjowLCJhIjowLCJiIjo2MDAsInIiOjUsInAiOnt9fQ"
+  },
+  {
+    "theory": "EF",
+    "mode": "chain",
+    "range": "0τ→1e600τ",
+    "score": "125d08h03m (Best Overall)",
+    "updatedAt": "2026-12-26",
+    "shareCode": "eyJ2IjozLCJ0IjoiRUYiLCJzIjowLCJhIjowLCJiIjo2MDAsInIiOjUsInAiOnt9fQ"
+  },
+  {
+    "theory": "CSR2",
+    "mode": "chain",
+    "range": "0τ→1e600τ",
+    "score": "1y58d23h (Best Overall)",
+    "updatedAt": "2026-12-26",
+    "shareCode": "eyJ2IjozLCJ0IjoiQ1NSMiIsInMiOjAsImEiOjAsImIiOjYwMCwiciI6NSwicCI6e319"
+  },
+  {
+    "theory": "BaP",
+    "mode": "chain",
+    "range": "0τ→1e600τ",
+    "score": "151d13h48m (Best Overall)",
+    "updatedAt": "2026-12-26",
+    "shareCode": "eyJ2IjozLCJ0IjoiQmFQIiwicyI6MCwiYSI6MCwiYiI6NjAwLCJyIjo1LCJwIjp7fX0"
+  },
+  {
+    "theory": "FI",
+    "mode": "chain",
+    "range": "0τ→1e600τ",
+    "score": "238d00h07m (Best Overall)",
+    "updatedAt": "2026-12-26",
+    "shareCode": "eyJ2IjozLCJ0IjoiRkkiLCJzIjowLCJhIjowLCJiIjo2MDAsInIiOjUsInAiOnt9fQ"
+  },
+  {
+    "theory": "FP",
+    "mode": "chain",
+    "range": "0τ→1e600τ",
+    "score": "97d04h22m (Best Overall)",
+    "updatedAt": "2026-12-26",
+    "shareCode": "eyJ2IjozLCJ0IjoiRlAiLCJzIjowLCJhIjowLCJiIjo2MDAsInIiOjUsInAiOnt9fQ"
+  },
+  {
+    "theory": "RZ",
+    "mode": "chain",
+    "range": "0τ→1e600τ",
+    "score": "53d03h45m (Best Overall)",
+    "updatedAt": "2026-12-26",
+    "shareCode": "eyJ2IjozLCJ0IjoiUloiLCJzIjowLCJhIjowLCJiIjo2MDAsInIiOjUsInAiOnt9fQ"
+  },
+  {
+    "theory": "MF",
+    "mode": "chain",
+    "range": "0τ→1e600τ (depth 0)",
+    "score": "186d18h27m (Best Overall)",
+    "updatedAt": "2026-12-26",
+    "shareCode": "eyJ2IjozLCJ0IjoiTUYiLCJzIjowLCJhIjowLCJiIjo2MDAsInIiOjUsInAiOnsicmVzZXREZXB0aCI6MH19"
+  }
+]
